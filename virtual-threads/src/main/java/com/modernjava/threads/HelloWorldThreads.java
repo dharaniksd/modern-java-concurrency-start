@@ -20,5 +20,20 @@ public class HelloWorldThreads {
 
         // We would like to get the output as "HelloWorld"
 
+        Thread t1 = Thread.ofPlatform().name("t1").unstarted(HelloWorldThreads::hello);
+        Thread t2 = Thread.ofPlatform().name("t2").unstarted(HelloWorldThreads::world);
+
+
+
+        t1.start();
+        t2.start();
+
+        t1.join();
+        t2.join();
+
+        System.out.println("result->"+result);
+
+
+
     }
 }

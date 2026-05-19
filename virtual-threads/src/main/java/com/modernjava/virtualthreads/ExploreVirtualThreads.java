@@ -15,6 +15,12 @@ public class ExploreVirtualThreads {
 
     public static void main(String[] args) {
 
+
+        var thread1 = Thread.ofVirtual().name("t1");
+        var thread2 = Thread.ofVirtual().name("t2");
+        thread1.start(ExploreVirtualThreads::doSomeWork);
+        thread2.start(ExploreVirtualThreads::doSomeWork);
+
         log("Program Completed!");
 
         CommonUtil.sleep(2000);

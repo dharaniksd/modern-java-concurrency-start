@@ -21,6 +21,9 @@ public class MaxThreads {
     }
 
     public static void main(String[] args) {
+        IntStream.rangeClosed(1, 10).forEach(i -> {
+            Thread.ofPlatform().name("thread-" + i).start(() -> doSomeWork(i));
+        });
 
         log("Program Completed!");
 

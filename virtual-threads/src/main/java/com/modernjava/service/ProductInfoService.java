@@ -1,6 +1,7 @@
 package com.modernjava.service;
 
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.modernjava.domain.ProductInfo;
 import com.modernjava.domain.ProductOption;
 import com.modernjava.util.CommonUtil;
@@ -9,6 +10,7 @@ import com.modernjava.util.LoggerUtil;
 import java.io.IOException;
 import java.net.http.HttpResponse;
 import java.util.List;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.StructuredTaskScope;
 
 import static com.modernjava.util.CommonUtil.objectMapper;
@@ -22,8 +24,13 @@ public class ProductInfoService {
 
 
     public ProductInfo retrieveProductInfoHttp(String productId) throws IOException, InterruptedException {
-      return null;
+        var httpClient = CommonUtil.httpClient;
+        var httpRequest = requestBuilder(PRODUCT_INFO_URL);
+        HttpResponse<String> response =
+                httpClient.send(httpRequest, HttpResponse.BodyHandlers.ofString());
+        System.out.println("Status code: " + response.statusCode());
 
+        return objectMapper.readValue(response.body(), ProductInfo.class);
     }
 
     public ProductInfo retrieveProductInfo(String productId) {
@@ -51,6 +58,22 @@ public class ProductInfoService {
                 new ProductOption("128GB", "Black", 749.99));
         LoggerUtil.log("retrieveProductInfo after Delay v3 ");
         return new ProductInfo(productId, productOptions);
+    }
+
+    public ProductInfo retrieveProductInfo_multiplesources(String productId) {
+        try(var scope =new StructuredTaskScope.ShutdownOnSuccess<ProductInfo>()){
+            scope.fork(()-> retrieveProductInfo(productId));
+            scope.fork(()-> retrieveProductInfoV2(productId));
+            scope.fork(()-> retrieveProductInfoV3(productId));
+
+
+            return scope.join().result();
+
+        } catch (ExecutionException e) {
+            throw new RuntimeException(e);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
     }
 
 }

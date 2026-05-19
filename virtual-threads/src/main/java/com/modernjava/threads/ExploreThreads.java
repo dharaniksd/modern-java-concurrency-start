@@ -12,6 +12,16 @@ public class ExploreThreads {
     }
 
     public static void main(String[] args) {
+        var thread1 = Thread.ofPlatform().name("t1");
+        var thread2 = Thread.ofPlatform().name("t2");
+        var thread3 = Thread.ofPlatform().name("t3").unstarted(()->ExploreThreads.doSomeWork());
 
+        thread1.start(()->{
+            log("started thread1");
+        });
+
+        thread2.start(ExploreThreads::doSomeWork);
+        thread3.start();
+        log("main thread is doing some work");
     }
 }

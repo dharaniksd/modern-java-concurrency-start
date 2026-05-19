@@ -6,6 +6,7 @@ import com.modernjava.util.CommonUtil;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.IntStream;
 
+import static com.modernjava.util.CommonUtil.noOfCores;
 import static com.modernjava.util.LoggerUtil.log;
 
 public class MaxVirtualThreads {
@@ -23,10 +24,12 @@ public class MaxVirtualThreads {
     public static void main(String[] args) {
 
         //Demo1
-        int MAX_THREADS =1000_000; //10000, 100_000, 1000_000
+//        int MAX_THREADS =1000_000; //10000, 100_000, 1000_000
         // For 1024 MB
 
-       // int MAX_THREADS = 10;
+        System.out.println("No of Cores: "+noOfCores());
+
+        int MAX_THREADS = 10;
         //Demo 2- Blocking nature of Java Threads
         // Change the no of MAX_THREADS to 10
         // Enable the loggers
@@ -39,7 +42,7 @@ public class MaxVirtualThreads {
 
         log("Program Completed!");
 
-       // CommonUtil.sleep(10000);
+        CommonUtil.sleep(10000);
 
     }
 }
